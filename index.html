@@ -1,0 +1,97 @@
+html
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mortgage Rate Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        h1 { color: #333; text-align: center; }
+        .dashboard { max-width: 1400px; margin: 0 auto; }
+        .chart-container { background: white; padding: 20px; margin: 20px 0; 
+                         border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .metrics { display: flex; justify-content: space-around; margin: 20px 0; }
+        .metric { background: white; padding: 20px; border-radius: 8px; 
+                 text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .metric-value { font-size: 2em; font-weight: bold; color: #2E86AB; }
+        .metric-label { color: #666; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h1>📈 30-Year Mortgage Rate Dashboard</h1>
+        
+        <div class="metrics">
+            <div class="metric">
+                <div class="metric-value">6.95%</div>
+                <div class="metric-label">Current Rate</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">7.45%</div>
+                <div class="metric-label">52-Week High</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">6.15%</div>
+                <div class="metric-label">52-Week Low</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">+0.8%</div>
+                <div class="metric-label">YTD Change</div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <div id="mainChart"></div>
+        </div>
+        
+        <div class="chart-container">
+            <div id="distributionChart"></div>
+        </div>
+    </div>
+    
+    <script>
+        // You would load your actual data here
+        // Sample data for demonstration
+        var dates = ['2024-01', '2024-02', '2024-03', '2024-04', '2024-05', 
+                    '2024-06', '2024-07', '2024-08', '2024-09', '2024-10'];
+        var rates = [6.62, 6.77, 6.79, 7.10, 6.94, 6.95, 6.78, 6.46, 6.08, 6.72];
+        
+        // Main chart
+        var trace1 = {
+            x: dates,
+            y: rates,
+            type: 'scatter',
+            mode: 'lines+markers',
+            name: 'Mortgage Rate',
+            line: {color: '#2E86AB', width: 3}
+        };
+        
+        var layout1 = {
+            title: '2024 Mortgage Rate Trend',
+            xaxis: {title: 'Month'},
+            yaxis: {title: 'Rate (%)'},
+            height: 400
+        };
+        
+        Plotly.newPlot('mainChart', [trace1], layout1);
+        
+        // Distribution chart
+        var trace2 = {
+            x: rates,
+            type: 'histogram',
+            marker: {color: '#2E86AB'}
+        };
+        
+        var layout2 = {
+            title: 'Rate Distribution',
+            xaxis: {title: 'Rate (%)'},
+            yaxis: {title: 'Frequency'},
+            height: 300
+        };
+        
+        Plotly.newPlot('distributionChart', [trace2], layout2);
+    </script>
+</body>
+</html>
